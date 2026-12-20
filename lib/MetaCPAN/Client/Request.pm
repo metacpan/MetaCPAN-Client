@@ -66,8 +66,8 @@ sub _build_clientinfo {
     }
     or $info = +{
         production => {
-            url    => 'https://fastapi.metacpan.org', # last known production url
-            domain => 'https://fastapi.metacpan.org', # last known production domain
+            url    => 'https://api.metacpan.org/v1', # last known production url
+            domain => 'https://api.metacpan.org',    # last known production domain
         }
     };
 
@@ -287,7 +287,7 @@ __END__
 
 The base URL for all API requests.
 
-Default: B<https://fastapi.metacpan.org/v1>.
+Default: B<https://api.metacpan.org/v1>.
 
 =head2 domain
 
