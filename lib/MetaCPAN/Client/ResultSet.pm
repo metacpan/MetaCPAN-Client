@@ -112,7 +112,7 @@ sub aggregations {
 
 sub _build_class {
     my $self = shift;
-    return 'MetaCPAN::Client::' . ucfirst $self->index;
+    $self->client->_result_class_for($self->index);
 }
 
 1;

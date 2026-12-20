@@ -293,7 +293,15 @@ sub autocomplete_suggest {
     return $res->{suggestions};
 }
 
-###
+my %index_map = (
+    download_url  => 'DownloadURL',
+);
+
+sub _result_class_for {
+    my $self = shift;
+    my $index = shift;
+    return 'MetaCPAN::Client::' . ($index_map{$index} || ucfirst $index);
+}
 
 sub _get {
     my $self = shift;
@@ -314,14 +322,13 @@ sub _get {
     is_hashref($response)
         or croak sprintf( 'Failed to fetch %s (%s)', ucfirst($index), $arg );
 
-    $index = 'DownloadURL' if $index eq 'download_url';
+    my $class = $self->_result_class_for($index);
 
     # deal with API response inconsistency
     if ( $index eq 'cve' and is_hashref($response) and is_arrayref($response->{cve} ) ) {
         $response = $response->{cve}[0];
     }
 
-    my $class = 'MetaCPAN::Client::' . ucfirst($index);
     return $class->new_from_request($response, $self);
 }
 
