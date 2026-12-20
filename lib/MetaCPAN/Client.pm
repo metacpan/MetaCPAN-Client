@@ -324,11 +324,6 @@ sub _get {
 
     my $class = $self->_result_class_for($index);
 
-    # deal with API response inconsistency
-    if ( $index eq 'cve' and is_hashref($response) and is_arrayref($response->{cve} ) ) {
-        $response = $response->{cve}[0];
-    }
-
     return $class->new_from_request($response, $self);
 }
 
