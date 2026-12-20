@@ -1,12 +1,13 @@
-#!perl
-
 use strict;
 use warnings;
 
-use Test::More tests => 5;
+use Test::More;
 use Test::Fatal qw( exception );
 use MetaCPAN::Client;
 use MetaCPAN::Client::ResultSet;
+
+use lib 't/lib';
+use MCTest;
 
 {
 
@@ -23,12 +24,13 @@ use MetaCPAN::Client::ResultSet;
     sub _known_fields { +{} }
 }
 
-my $client = MetaCPAN::Client->new();
+my $client = mcpan();
 my $scroll = $client->ssearch( 'author', { pauseid => 'KENTNL' } );
 
 my $rs = MetaCPAN::Client::ResultSet->new(
     class    => 'Test::Result',
     scroller => $scroll,
+    client   => $client,
 );
 
 isa_ok( $rs, 'MetaCPAN::Client::ResultSet' );
@@ -40,3 +42,5 @@ isa_ok( $item, 'Test::Result' );
 my $ex;
 isnt( $ex = exception { MetaCPAN::Client::ResultSet->new( scroller => $scroll ) },
       undef, 'Must fail is neither class or index are passed' );
+
+done_testing;

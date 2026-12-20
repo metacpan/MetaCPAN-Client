@@ -1,12 +1,10 @@
-#!perl
-
 use strict;
 use warnings;
-use Test::More tests => 17;
+use Test::More;
 use Test::Fatal;
 
-use lib '.';
-use t::lib::Functions;
+use lib 't/lib';
+use MCTest;
 
 my $mc = mcpan();
 
@@ -53,3 +51,5 @@ my $mc = mcpan();
     isa_ok( $rs, 'MetaCPAN::Client::DownloadURL' );
     is $rs->version(), q[0.22], 'Try::Tiny >0.21,<0.27 dev=1';
 }
+
+done_testing;

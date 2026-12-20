@@ -3,6 +3,8 @@ use warnings;
 package MetaCPAN::Client::Author;
 # ABSTRACT: An Author data object
 
+our $VERSION = '2.045000';
+
 use Moo;
 use Ref::Util qw< is_arrayref >;
 
@@ -38,15 +40,16 @@ my %known_fields = (
     >],
 );
 
-sub BUILDARGS {
-    my ( $class, %args ) = @_;
+around BUILDARGS => sub {
+    my ( $orig, $class, @args ) = @_;
+    my $args = $class->$orig(@args);
 
-    my $email = $args{'email'} || [];
-    $args{'email'} = [ $email ]
+    my $email = $args->{'email'} || [];
+    $args->{'email'} = [ $email ]
         unless is_arrayref($email);
 
-    return \%args;
-}
+    return $args;
+};
 
 my @known_fields =
     map { @{ $known_fields{$_} } } qw< scalar arrayref hashref >;
@@ -83,6 +86,8 @@ sub metacpan_url { "https://metacpan.org/author/" . $_[0]->pauseid }
 1;
 
 __END__
+
+=for stopwords BackPAN CPANTS ISO8601 backpan cpants dir gravatar gravatar.com pauseid perlmongers
 
 =head1 SYNOPSIS
 
@@ -222,7 +227,7 @@ author's profile.
 
 =head2 blog
 
-This is an arrayref containing zer or more hashrefs. Each hashref contains two
+This is an arrayref containing zero or more hashrefs. Each hashref contains two
 keys, C<url> and C<feed>. For example:
 
     {
@@ -239,7 +244,7 @@ keys are:
 
 =item * cpan
 
-The total number of distribution uplaods the author currently has on CPAN.
+The total number of distribution uploads the author currently has on CPAN.
 
 =item * latest
 
@@ -258,9 +263,7 @@ by author.
 
 =head1 METHODS
 
-=head2 BUILDARGS
-
-Ensures format of the input.
+=for Pod::Coverage BUILDARGS
 
 =head2 releases
 

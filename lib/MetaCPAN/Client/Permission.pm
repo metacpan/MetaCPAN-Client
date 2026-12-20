@@ -3,6 +3,8 @@ use warnings;
 package MetaCPAN::Client::Permission;
 # ABSTRACT: A Permission data object
 
+our $VERSION = '2.045000';
+
 use Moo;
 
 with 'MetaCPAN::Client::Role::Entity';

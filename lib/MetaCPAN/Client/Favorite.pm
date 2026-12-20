@@ -3,6 +3,8 @@ use warnings;
 package MetaCPAN::Client::Favorite;
 # ABSTRACT: A Favorite data object
 
+our $VERSION = '2.045000';
+
 use Moo;
 
 with 'MetaCPAN::Client::Role::Entity';
@@ -32,6 +34,8 @@ sub _known_fields { return \%known_fields }
 1;
 
 __END__
+
+=for stopwords ISO8601 favorited
 
 =head1 SYNOPSIS
 

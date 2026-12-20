@@ -1,13 +1,11 @@
-#!perl
-
 use strict;
 use warnings;
-use Test::More tests => 3;
+use Test::More;
 
-use lib '.';
-use t::lib::Functions;
+use lib 't/lib';
+use MCTest;
 
-my $mc = mcpan(); # test 1
+my $mc = mcpan();
 
 my $count_rel = $mc->count( 'release' );
 cmp_ok( $count_rel, '>=', 0, 'count of releases > 0' );

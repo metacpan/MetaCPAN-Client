@@ -3,6 +3,8 @@ use warnings;
 package MetaCPAN::Client::Scroll;
 # ABSTRACT: A MetaCPAN::Client scroller
 
+our $VERSION = '2.045000';
+
 use Moo;
 use Carp;
 use Ref::Util qw< is_hashref >;
@@ -71,13 +73,14 @@ has aggregations => (
     default  => sub { +{} },
 );
 
-sub BUILDARGS {
-    my ( $class, %args ) = @_;
-    $args{time} //= '5m';
-    $args{size} //= '100';
+around BUILDARGS => sub {
+    my ( $orig, $class, @args ) = @_;
+    my $args = $class->$orig(@args);
+    $args->{time} //= '5m';
+    $args->{size} //= '100';
 
     my ( $ua, $base_url, $index, $body, $time, $size ) =
-        @args{qw< ua base_url index body time size >};
+        @{$args}{qw< ua base_url index body time size >};
 
     # fetch scroller from server
 
@@ -88,7 +91,7 @@ sub BUILDARGS {
 
     if ( $res->{status} != 200 ) {
         my $msg = "failed to create a scrolled search";
-        $args{debug} and $msg .= "\n(" . $res->{content} . ")";
+        $args->{debug} and $msg .= "\n(" . $res->{content} . ")";
         croak $msg;
     }
 
@@ -100,17 +103,17 @@ sub BUILDARGS {
         ? $content->{hits}{total}{value}
         : $content->{hits}{total};
 
-    $args{_remaining} = $total;
-    $args{total}      = $total;
+    $args->{_remaining} = $total;
+    $args->{total}      = $total;
 
-    $args{_id}        = $content->{_scroll_id};
-    $args{_buffer}    = $content->{hits}{hits};
+    $args->{_id}        = $content->{_scroll_id};
+    $args->{_buffer}    = $content->{hits}{hits};
 
-    $args{aggregations} = $content->{aggregations}
+    $args->{aggregations} = $content->{aggregations}
         if exists $content->{aggregations} and is_hashref( $content->{aggregations} );
 
-    return \%args;
-}
+    return $args;
+};
 
 sub next {
     my $self   = shift;
@@ -176,21 +179,21 @@ sub DEMOLISH {
 1;
 __END__
 
+=for stopwords scroller ua
+
 =head1 METHODS
+
+=for Pod::Coverage BUILDARGS DEMOLISH
 
 =head2 next
 
 get next matched document.
 
-=head2 BUILDARGS
-
-=head2 DEMOLISH
-
 =head1 ATTRIBUTES
 
 =head2 aggregations
 
-The returned aggregations structure from agg
+The returned aggregations structure from C<agg>
 requests.
 
 =head2 base_url

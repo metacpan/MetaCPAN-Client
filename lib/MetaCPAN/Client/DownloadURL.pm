@@ -3,6 +3,8 @@ use warnings;
 package MetaCPAN::Client::DownloadURL;
 # ABSTRACT: A Download URL data object
 
+our $VERSION = '2.045000';
+
 use Moo;
 
 with 'MetaCPAN::Client::Role::Entity';
@@ -32,6 +34,8 @@ sub _known_fields { return \%known_fields }
 1;
 
 __END__
+
+=for stopwords hexdigest md5 sha256
 
 =head1 SYNOPSIS
 

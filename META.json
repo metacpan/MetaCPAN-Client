@@ -1,0 +1,217 @@
+{
+   "abstract" : "A comprehensive, DWIM-featured client to the MetaCPAN API",
+   "author" : [
+      "Sawyer X <xsawyerx@cpan.org>",
+      "Mickey Nasriachi <mickey@cpan.org>"
+   ],
+   "dynamic_config" : 0,
+   "generated_by" : "Dist::Zilla version 6.037, CPAN::Meta::Converter version 2.150013",
+   "license" : [
+      "perl_5"
+   ],
+   "meta-spec" : {
+      "url" : "http://search.cpan.org/perldoc?CPAN::Meta::Spec",
+      "version" : 2
+   },
+   "name" : "MetaCPAN-Client",
+   "prereqs" : {
+      "configure" : {
+         "requires" : {
+            "ExtUtils::MakeMaker" : "0"
+         },
+         "suggests" : {
+            "JSON::PP" : "2.27300"
+         }
+      },
+      "develop" : {
+         "requires" : {
+            "HTTP::Tiny::Mech" : "1.001002",
+            "LWP::Protocol::https" : "0",
+            "Test::CPAN::Changes" : "0.19",
+            "Test::CPAN::Meta" : "0",
+            "Test::EOL" : "0",
+            "Test::Kwalitee" : "1.21",
+            "Test::MinimumVersion" : "0",
+            "Test::Mojibake" : "0",
+            "Test::More" : "0.88",
+            "Test::NoTabs" : "0",
+            "Test::Perl::Critic" : "0",
+            "Test::Pod" : "1.41",
+            "Test::Pod::Coverage::TrustMe" : "0.002001",
+            "Test::Portability::Files" : "0",
+            "Test::Spelling" : "0.17",
+            "Test::Version" : "1",
+            "WWW::Mechanize::Cached" : "1.54"
+         }
+      },
+      "runtime" : {
+         "requires" : {
+            "Carp" : "0",
+            "HTTP::Tiny" : "0.056",
+            "IO::Socket::SSL" : "1.42",
+            "JSON::MaybeXS" : "0",
+            "JSON::PP" : "0",
+            "Moo" : "0",
+            "Moo::Role" : "0",
+            "Net::SSLeay" : "1.49",
+            "Ref::Util" : "0",
+            "Type::Tiny" : "0",
+            "URI::Escape" : "0",
+            "perl" : "5.010",
+            "strict" : "0",
+            "warnings" : "0"
+         }
+      },
+      "test" : {
+         "recommends" : {
+            "CPAN::Meta" : "2.120900",
+            "HTTP::Tiny::Mech" : "1.001002",
+            "WWW::Mechanize::Cached" : "1.54"
+         },
+         "requires" : {
+            "ExtUtils::MakeMaker" : "0",
+            "File::Spec" : "0",
+            "IO::Handle" : "0",
+            "IPC::Open3" : "0",
+            "LWP::Protocol::https" : "0",
+            "Test::Fatal" : "0",
+            "Test::More" : "0",
+            "Test::Needs" : "0.002005",
+            "base" : "0",
+            "blib" : "1.01"
+         }
+      }
+   },
+   "provides" : {
+      "MetaCPAN::Client" : {
+         "file" : "lib/MetaCPAN/Client.pm",
+         "version" : "2.045000"
+      },
+      "MetaCPAN::Client::Author" : {
+         "file" : "lib/MetaCPAN/Client/Author.pm",
+         "version" : "2.045000"
+      },
+      "MetaCPAN::Client::Cover" : {
+         "file" : "lib/MetaCPAN/Client/Cover.pm",
+         "version" : "2.045000"
+      },
+      "MetaCPAN::Client::Cve" : {
+         "file" : "lib/MetaCPAN/Client/Cve.pm",
+         "version" : "2.045000"
+      },
+      "MetaCPAN::Client::Distribution" : {
+         "file" : "lib/MetaCPAN/Client/Distribution.pm",
+         "version" : "2.045000"
+      },
+      "MetaCPAN::Client::DownloadURL" : {
+         "file" : "lib/MetaCPAN/Client/DownloadURL.pm",
+         "version" : "2.045000"
+      },
+      "MetaCPAN::Client::Favorite" : {
+         "file" : "lib/MetaCPAN/Client/Favorite.pm",
+         "version" : "2.045000"
+      },
+      "MetaCPAN::Client::File" : {
+         "file" : "lib/MetaCPAN/Client/File.pm",
+         "version" : "2.045000"
+      },
+      "MetaCPAN::Client::Mirror" : {
+         "file" : "lib/MetaCPAN/Client/Mirror.pm",
+         "version" : "2.045000"
+      },
+      "MetaCPAN::Client::Module" : {
+         "file" : "lib/MetaCPAN/Client/Module.pm",
+         "version" : "2.045000"
+      },
+      "MetaCPAN::Client::Package" : {
+         "file" : "lib/MetaCPAN/Client/Package.pm",
+         "version" : "2.045000"
+      },
+      "MetaCPAN::Client::Permission" : {
+         "file" : "lib/MetaCPAN/Client/Permission.pm",
+         "version" : "2.045000"
+      },
+      "MetaCPAN::Client::Pod" : {
+         "file" : "lib/MetaCPAN/Client/Pod.pm",
+         "version" : "2.045000"
+      },
+      "MetaCPAN::Client::Release" : {
+         "file" : "lib/MetaCPAN/Client/Release.pm",
+         "version" : "2.045000"
+      },
+      "MetaCPAN::Client::Request" : {
+         "file" : "lib/MetaCPAN/Client/Request.pm",
+         "version" : "2.045000"
+      },
+      "MetaCPAN::Client::ResultSet" : {
+         "file" : "lib/MetaCPAN/Client/ResultSet.pm",
+         "version" : "2.045000"
+      },
+      "MetaCPAN::Client::Role::Entity" : {
+         "file" : "lib/MetaCPAN/Client/Role/Entity.pm",
+         "version" : "2.045000"
+      },
+      "MetaCPAN::Client::Role::HasUA" : {
+         "file" : "lib/MetaCPAN/Client/Role/HasUA.pm",
+         "version" : "2.045000"
+      },
+      "MetaCPAN::Client::Scroll" : {
+         "file" : "lib/MetaCPAN/Client/Scroll.pm",
+         "version" : "2.045000"
+      },
+      "MetaCPAN::Client::Types" : {
+         "file" : "lib/MetaCPAN/Client/Types.pm",
+         "version" : "2.045000"
+      }
+   },
+   "release_status" : "stable",
+   "resources" : {
+      "bugtracker" : {
+         "web" : "https://github.com/metacpan/MetaCPAN-Client/issues"
+      },
+      "repository" : {
+         "type" : "git",
+         "url" : "https://github.com/metacpan/MetaCPAN-Client.git",
+         "web" : "https://github.com/metacpan/MetaCPAN-Client"
+      },
+      "x_IRC" : "irc://irc.perl.org/#metacpan"
+   },
+   "version" : "2.045000",
+   "x_contributors" : [
+      "Alex Vandiver <alex@chmrr.net>",
+      "bowtie <bowtie@cpan.org>",
+      "Christian Walde <walde.christian@googlemail.com>",
+      "Dan Book <grinnz@gmail.com>",
+      "Dave Rolsky <autarch@urth.org>",
+      "Gabor Szabo <gabor@szabgab.com>",
+      "Graham Knop <haarg@haarg.org>",
+      "gregor herrmann <gregoa@debian.org>",
+      "Johann Rolschewski <jorol@cpan.org>",
+      "Karen Etheridge <ether@cpan.org>",
+      "Kent Fredric <kentnl@cpan.org>",
+      "Leo Lapworth <leo@cuckoo.org>",
+      "Logan <loganbell@gmail.com>",
+      "Mark Gallagher <mark@fts.scot>",
+      "Matthew Horsfall <wolfsage@gmail.com>",
+      "Michal Josef \u0160pa\u010dek <mspacek@redhat.com>",
+      "Mickey Nasriachi <mickey75@gmail.com>",
+      "mohawk2 <mohawk2@users.noreply.github.com>",
+      "Nicolas R <nicolas@atoomic.org>",
+      "Olaf Alders <olaf@wundersolutions.com>",
+      "Paul Howarth <paul@city-fan.org>",
+      "Renee <github@renee-baecker.de>",
+      "ryoskzypu <ryoskzypu@proton.me>",
+      "Shawn Sorichetti <shawn@coloredblocks.com>",
+      "SineSwiper <BBYRD@CPAN.org>",
+      "Stevan Little <stevan.little@booking.com>",
+      "Stig Palmquist <git@stig.io>",
+      "Thomas Sibley <tsibley@cpan.org>",
+      "zhouzhen1 <zhouzhen1@gmail.com>"
+   ],
+   "x_generated_by_perl" : "v5.40.0",
+   "x_serialization_backend" : "Cpanel::JSON::XS version 4.52",
+   "x_spdx_expression" : "Artistic-1.0-Perl OR GPL-1.0-or-later",
+   "x_static_install" : 1,
+   "x_use_unsafe_inc" : 0
+}
+

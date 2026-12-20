@@ -1,12 +1,10 @@
-#!perl
-
 use strict;
 use warnings;
-use Test::More tests => 14;
+use Test::More;
 use Ref::Util qw< is_arrayref is_ref >;
 
-use lib '.';
-use t::lib::Functions;
+use lib 't/lib';
+use MCTest;
 
 my $mc = mcpan();
 can_ok( $mc, 'cve' );
@@ -24,3 +22,5 @@ ok( is_arrayref($cve->cves), "cves is an arrayref");
 ok( is_arrayref($cve->references), "references is an arrayref");
 ok( is_arrayref($cve->releases), "releases is an arrayref");
 ok( is_arrayref($cve->versions), "versions is an arrayref");
+
+done_testing;

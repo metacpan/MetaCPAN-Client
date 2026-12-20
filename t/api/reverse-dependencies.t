@@ -4,8 +4,8 @@ use Test::More;
 use Test::Fatal;
 use Ref::Util qw< is_hashref >;
 
-use lib '.';
-use t::lib::Functions;
+use lib 't/lib';
+use MCTest;
 
 my $mc = mcpan();
 can_ok( $mc, qw< reverse_dependencies rev_deps > );

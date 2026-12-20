@@ -3,12 +3,13 @@ use warnings;
 package MetaCPAN::Client::Release;
 # ABSTRACT: A Release data object
 
+our $VERSION = '2.045000';
+
 use Moo;
 use Ref::Util qw< is_hashref >;
 use JSON::MaybeXS qw< decode_json >;
 
-with 'MetaCPAN::Client::Role::Entity',
-     'MetaCPAN::Client::Role::HasUA';
+with 'MetaCPAN::Client::Role::Entity';
 
 my %known_fields = (
     scalar => [qw<
@@ -62,13 +63,18 @@ foreach my $field (@known_fields) {
 
 sub _known_fields { return \%known_fields }
 
+around new_from_request => sub {
+    my ($orig, $self, $request, @args) = @_;
+    if (is_hashref($request) && is_hashref($request->{release})) {
+      $request = $request->{release};
+    }
+    return $self->$orig($request, @args);
+};
+
 sub changes {
     my $self = shift;
-    my $url  = sprintf "https://fastapi.metacpan.org/changes/%s/%s", $self->author, $self->name;
-    my $res = $self->ua->get($url);
-    return unless is_hashref($res);
-    my $content = decode_json $res->{'content'};
-    return $content->{'content'};
+    my $data = $self->client->fetch(sprintf 'changes/%s/%s', $self->author, $self->name);
+    return $data->{content};
 }
 
 sub metacpan_url {
@@ -78,16 +84,15 @@ sub metacpan_url {
 
 sub contributors {
     my $self = shift;
-    my $url = sprintf( "https://fastapi.metacpan.org/release/contributors/%s/%s", $self->author, $self->name );
-    my $res = $self->ua->get($url);
-    return unless is_hashref($res);
-    my $content = decode_json $res->{'content'};
-    return $content->{'contributors'};
+    my $data = $self->client->fetch(sprintf 'release/contributors/%s/%s', $self->author, $self->name);
+    return $data->{contributors};
 }
 
 1;
 
 __END__
+
+=for stopwords ISO8601 hexdigest md5 numified sha256
 
 =head1 SYNOPSIS
 

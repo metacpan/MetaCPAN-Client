@@ -3,6 +3,8 @@ use warnings;
 package MetaCPAN::Client::Cve;
 # ABSTRACT: A CVE data object
 
+our $VERSION = '2.045000';
+
 use Moo;
 
 with 'MetaCPAN::Client::Role::Entity';
@@ -29,9 +31,19 @@ foreach my $field (@known_fields) {
 
 sub _known_fields { return \%known_fields }
 
+around new_from_request => sub {
+    my ($orig, $self, $request, @args) = @_;
+    if (is_hashref($request) && is_arrayref($request->{cve})) {
+      $request = $request->{cve}[0];
+    }
+    return $self->$orig($request, @args);
+};
+
 1;
 
 __END__
+
+=for stopwords CVEs cves
 
 =head1 SYNOPSIS
 

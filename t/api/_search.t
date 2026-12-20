@@ -1,12 +1,10 @@
-#!perl
-
 use strict;
 use warnings;
-use Test::More tests => 19;
+use Test::More;
 use Test::Fatal;
 
-use lib '.';
-use t::lib::Functions;
+use lib 't/lib';
+use MCTest;
 
 {
     no warnings qw<redefine once>;
@@ -30,6 +28,8 @@ use t::lib::Functions;
     *MetaCPAN::Client::ResultSet::new = sub {
         my ( $self, %args ) = @_;
         ::isa_ok( $self, 'MetaCPAN::Client::ResultSet' );
+        my $client = delete $args{client};
+        ::isa_ok($client, 'MetaCPAN::Client');
         ::is_deeply(
             \%args,
             {
@@ -75,3 +75,5 @@ is(
     'yoyo',
     'Correct _search call',
 );
+
+done_testing;

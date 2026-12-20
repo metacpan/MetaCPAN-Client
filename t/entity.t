@@ -1,19 +1,19 @@
-#!perl
-
 use strict;
 use warnings;
 
-use Test::More tests => 6;
+use Test::More;
 use Test::Fatal;
 
 {
     package MetaCPAN::Client::FakeEntityEmpty;
     use Moo;
     with 'MetaCPAN::Client::Role::Entity';
-    sub BUILDARGS {
-        my ( $class, %args ) = @_;
-        return \%args;
-    }
+
+    around BUILDARGS => sub {
+        my $orig = shift;
+        my $class = shift;
+        return $class->Moo::Object::BUILDARGS(@_);
+    };
 }
 
 {
@@ -59,3 +59,5 @@ my $fe = MetaCPAN::Client::FakeEntityFull->new_from_request(
 
 isa_ok( $fe, 'MetaCPAN::Client::FakeEntityFull' );
 is_deeply( $fe->{'data'}, { this => 'that' }, 'Correct data' );
+
+done_testing;

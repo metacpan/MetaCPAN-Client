@@ -3,6 +3,8 @@ use warnings;
 package MetaCPAN::Client::Mirror;
 # ABSTRACT: A Mirror data object
 
+our $VERSION = '2.045000';
+
 use Moo;
 use Carp;
 
@@ -55,6 +57,8 @@ sub _known_fields { return \%known_fields }
 1;
 
 __END__
+
+=for stopwords ccode dnsrr inceptdate reitredate src tz
 
 =head1 SYNOPSIS
 

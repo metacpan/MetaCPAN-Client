@@ -3,6 +3,8 @@ use warnings;
 package MetaCPAN::Client::File;
 # ABSTRACT: A File data object
 
+our $VERSION = '2.045000';
+
 use Moo;
 use Carp;
 
@@ -100,6 +102,8 @@ sub metacpan_url {
 1;
 
 __END__
+
+=for stopwords ISO8601 html numified sloc
 
 =head1 DESCRIPTION
 

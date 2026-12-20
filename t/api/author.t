@@ -1,13 +1,11 @@
-#!perl
-
 use strict;
 use warnings;
 use Test::More;
 use Test::Fatal;
 use Ref::Util qw< is_arrayref >;
 
-use lib '.';
-use t::lib::Functions;
+use lib 't/lib';
+use MCTest;
 
 my $mc = mcpan();
 can_ok( $mc, 'author' );

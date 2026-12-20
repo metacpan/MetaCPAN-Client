@@ -1,12 +1,10 @@
-#!perl
-
 use strict;
 use warnings;
-use Test::More tests => 10;
+use Test::More;
 use Ref::Util qw< is_arrayref is_ref >;
 
-use lib '.';
-use t::lib::Functions;
+use lib 't/lib';
+use MCTest;
 
 my $mc = mcpan();
 can_ok( $mc, 'package' );
@@ -20,3 +18,5 @@ ok( !is_ref($pack->distribution), "distribution is not a ref");
 ok( !is_ref($pack->version),      "version is not a ref");
 ok( !is_ref($pack->dist_version), "version is not a ref");
 ok( !is_ref($pack->author),       "author is not a ref");
+
+done_testing;

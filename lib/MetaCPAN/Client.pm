@@ -3,6 +3,8 @@ use warnings;
 package MetaCPAN::Client;
 # ABSTRACT: A comprehensive, DWIM-featured client to the MetaCPAN API
 
+our $VERSION = '2.045000';
+
 use Moo;
 use Carp;
 use JSON::MaybeXS qw< JSON >;
@@ -25,6 +27,11 @@ use MetaCPAN::Client::ResultSet;
 use MetaCPAN::Client::Cover;
 use MetaCPAN::Client::Cve;
 
+our @CARP_NOT = qw(
+    MetaCPAN::Client::Request
+    MetaCPAN::Client::ResultSet
+);
+
 has request => (
     is      => 'ro',
     handles => [qw<ua fetch post ssearch>],
@@ -34,18 +41,20 @@ my @supported_searches = qw<
     author distribution favorite module release mirror file permission package cover cve
 >;
 
-sub BUILDARGS {
-    my ( $class, %args ) = @_;
+around BUILDARGS => sub {
+    my ( $orig, $class, @args ) = @_;
+    my $args = $class->$orig(@args);
 
-    $args{'request'} ||= MetaCPAN::Client::Request->new(
-        ( ua     => $args{ua}     )x!! $args{ua},
-        ( ua_args => $args{ua_args} )x!! $args{ua_args},
-        ( domain => $args{domain} )x!! $args{domain},
-        ( debug  => $args{debug}  )x!! $args{debug},
+    $args->{'request'} ||= MetaCPAN::Client::Request->new(
+        ( ua     => $args->{ua}     )x!! $args->{ua},
+        ( ua_args => $args->{ua_args} )x!! $args->{ua_args},
+        ( domain => $args->{domain} )x!! $args->{domain},
+        ( base_url => $args->{base_url} )x!! $args->{base_url},
+        ( debug  => $args->{debug}  )x!! $args->{debug},
     );
 
-    return \%args;
-}
+    return $args;
+};
 
 sub author {
     my $self   = shift;
@@ -292,7 +301,15 @@ sub autocomplete_suggest {
     return $res->{suggestions};
 }
 
-###
+my %index_map = (
+    download_url  => 'DownloadURL',
+);
+
+sub _result_class_for {
+    my $self = shift;
+    my $index = shift;
+    return 'MetaCPAN::Client::' . ($index_map{$index} || ucfirst $index);
+}
 
 sub _get {
     my $self = shift;
@@ -313,14 +330,8 @@ sub _get {
     is_hashref($response)
         or croak sprintf( 'Failed to fetch %s (%s)', ucfirst($index), $arg );
 
-    $index = 'DownloadURL' if $index eq 'download_url';
+    my $class = $self->_result_class_for($index);
 
-    # deal with API response inconsistency
-    if ( $index eq 'cve' and is_hashref($response) and is_arrayref($response->{cve} ) ) {
-        $response = $response->{cve}[0];
-    }
-
-    my $class = 'MetaCPAN::Client::' . ucfirst($index);
     return $class->new_from_request($response, $self);
 }
 
@@ -368,6 +379,7 @@ sub _search {
     return MetaCPAN::Client::ResultSet->new(
         scroller => $scroller,
         index    => $index,
+        client   => $self,
     );
 }
 
@@ -411,12 +423,13 @@ sub _reverse_deps {
 
     } or do {
         warn $@;
-        return _empty_result_set('release'),
+        return $self->_empty_result_set('release'),
     };
 
     return MetaCPAN::Client::ResultSet->new(
         items => $res->{'data'},
         index => 'release',
+        client => $self,
     );
 }
 
@@ -440,12 +453,13 @@ sub _recent {
 
     } or do {
         warn $@;
-        return _empty_result_set('release');
+        return $self->_empty_result_set('release');
     };
 
     return MetaCPAN::Client::ResultSet->new(
         items => $res->{'hits'}{'hits'},
         index => 'release',
+        client => $self,
     );
 }
 
@@ -454,17 +468,21 @@ sub _filter_today {
 }
 
 sub _empty_result_set {
+    my $self = shift;
     my $index = shift;
 
     return MetaCPAN::Client::ResultSet->new(
         items => [],
         index => $index,
+        client => $self,
     );
 }
 
 1;
 
 __END__
+
+=for stopwords DWIMish autocomplete csv cve html param params scroller ua
 
 =head1 SYNOPSIS
 
@@ -513,15 +531,17 @@ instead of the default, which is L<HTTP::Tiny>.
 Then it can be used to fetch the user agent object used by
 L<MetaCPAN::Client::Request>.
 
-=head2 domain
+=head2 base_url
 
-If given, will be used to alter the API domain.
+If given, will be used to set the API base URL.
 
 =head2 debug
 
 If given, errors will include some low-level detailed message.
 
 =head1 METHODS
+
+=for Pod::Coverage BUILDARGS
 
 =head2 author
 
@@ -718,13 +738,13 @@ will support the following keys:
 
 =head3 fields
 
-See SEARCH PARAMS.
+See L</SEARCH PARAMETERS>.
 
    my $all_releases_resultset = $mcpan->all('releases', { fields => [...] })
 
 =head3 _source
 
-See SEARCH PARAMS.
+See L</SEARCH PARAMETERS>.
 
    my $all_releases_resultset = $mcpan->all('releases', { _source => [...] })
 
@@ -738,11 +758,7 @@ of elements returned by the query.
     # Search for CVEs by CVE ID
     my $cve_resultset = $mcpan->all('cve', { es_filter => { 'match_phrase' => { 'cves' => 'CVE-2026-5083' } } });
 
-=head2 BUILDARGS
-
-Internal construction wrapper. Do not use.
-
-=head1 SEARCH PARAMS
+=head1 SEARCH PARAMETERS
 
 Most searches take params as an optional hash-ref argument.
 these params will be passed to the search action.
@@ -779,7 +795,7 @@ we can't to begin with (like non-leaf fields that hold a structure)
 Note: please use with caution.
 
 This parameter will set the maximum lifetime of the Elasticsearch scroller on
-the server (default = '5m').  Normally you do not need to set this value (as
+the server (default = C<'5m'>).  Normally you do not need to set this value (as
 tweaking this value can affect resources on the server).  In case you do, you
 probably need to check the efficiency of your code/queries.  (Feel free to
 reach out to us for assistance).

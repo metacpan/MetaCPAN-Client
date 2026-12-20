@@ -1,12 +1,10 @@
-#!perl
-
 use strict;
 use warnings;
-use Test::More tests => 10;
+use Test::More;
 use Test::Fatal;
 
-use lib '.';
-use t::lib::Functions;
+use lib 't/lib';
+use MCTest;
 
 {
     no warnings qw<redefine once>;
@@ -42,3 +40,5 @@ like(
     qr/^index: invalid args/,
     'Failed execution',
 );
+
+done_testing;

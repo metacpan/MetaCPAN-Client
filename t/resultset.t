@@ -1,9 +1,7 @@
-#!perl
-
 use strict;
 use warnings;
 
-use Test::More tests => 7;
+use Test::More;
 use Test::Fatal;
 use MetaCPAN::Client::ResultSet;
 
@@ -58,3 +56,5 @@ is_deeply(
     [qw< OALDERS BFOY RJBS >],
     'items contains correct data from scroller',
 );
+
+done_testing;
