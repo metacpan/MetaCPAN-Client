@@ -1,6 +1,6 @@
 use strict;
 use warnings;
-use Test::More tests => 10;
+use Test::More;
 use Test::Fatal;
 
 use lib '.';
@@ -40,3 +40,5 @@ like(
     qr/^index: invalid args/,
     'Failed execution',
 );
+
+done_testing;

@@ -1,6 +1,6 @@
 use strict;
 use warnings;
-use Test::More tests => 10;
+use Test::More;
 use Test::Fatal;
 
 use lib '.';
@@ -21,3 +21,4 @@ isa_ok( $rs, 'MetaCPAN::Client::ResultSet' );
 can_ok( $rs, 'total' );
 ok( $rs->total > 0, 'More than a single result in result set' );
 
+done_testing;

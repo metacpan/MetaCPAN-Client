@@ -1,6 +1,6 @@
 use strict;
 use warnings;
-use Test::More tests => 13;
+use Test::More;
 use Test::Fatal;
 
 use lib '.';
@@ -61,3 +61,5 @@ like(
 # call fetch and succeed
 my $res = $mc->_get( 'author', 'myarg' );
 is( $res, 'ok', 'Correct result' );
+
+done_testing;

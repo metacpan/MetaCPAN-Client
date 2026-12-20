@@ -1,7 +1,7 @@
 use strict;
 use warnings;
 
-use Test::More tests => 6;
+use Test::More;
 use Test::Fatal;
 
 {
@@ -57,3 +57,5 @@ my $fe = MetaCPAN::Client::FakeEntityFull->new_from_request(
 
 isa_ok( $fe, 'MetaCPAN::Client::FakeEntityFull' );
 is_deeply( $fe->{'data'}, { this => 'that' }, 'Correct data' );
+
+done_testing;

@@ -1,6 +1,6 @@
 use strict;
 use warnings;
-use Test::More tests => 8;
+use Test::More;
 use Ref::Util qw< is_hashref is_ref >;
 
 use lib '.';
@@ -16,3 +16,5 @@ ok( !is_ref($cover->distribution), "distribution is not a ref");
 ok( !is_ref($cover->release), "release is not a ref");
 ok( !is_ref($cover->version), "version is not a ref");
 ok( is_hashref($cover->criteria), "criteria is a hashref");
+
+done_testing;

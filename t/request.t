@@ -1,7 +1,7 @@
 use strict;
 use warnings;
 
-use Test::More tests => 7;
+use Test::More;
 use MetaCPAN::Client;
 use MetaCPAN::Client::Request;
 
@@ -28,3 +28,5 @@ is_deeply(
 
 my $client = MetaCPAN::Client->new( domain => 'foo' );
 is ( $client->request->domain, 'foo', 'domain set in request' );
+
+done_testing;

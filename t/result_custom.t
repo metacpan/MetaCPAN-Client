@@ -1,7 +1,7 @@
 use strict;
 use warnings;
 
-use Test::More tests => 5;
+use Test::More;
 use Test::Fatal qw( exception );
 use MetaCPAN::Client;
 use MetaCPAN::Client::ResultSet;
@@ -38,3 +38,5 @@ isa_ok( $item, 'Test::Result' );
 my $ex;
 isnt( $ex = exception { MetaCPAN::Client::ResultSet->new( scroller => $scroll ) },
       undef, 'Must fail is neither class or index are passed' );
+
+done_testing;

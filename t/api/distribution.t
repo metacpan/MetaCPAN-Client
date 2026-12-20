@@ -1,6 +1,6 @@
 use strict;
 use warnings;
-use Test::More tests => 9;
+use Test::More;
 use Test::Fatal;
 use Ref::Util qw< is_hashref >;
 
@@ -20,3 +20,5 @@ ok( is_hashref( $dist->rt ), 'rt returns a hashref' );
 
 can_ok( $dist, 'github' );
 ok( is_hashref( $dist->github ), 'github returns a hashref' );
+
+done_testing;

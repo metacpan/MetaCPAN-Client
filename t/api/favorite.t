@@ -1,6 +1,6 @@
 use strict;
 use warnings;
-use Test::More tests => 2 + 4 * 2;
+use Test::More;
 use Test::Fatal;
 
 use lib '.';
@@ -16,3 +16,5 @@ foreach my $option ( { author => 'XSAWYERX' }, { dist => 'MetaCPAN-Client' } ) {
     is( $rs->index, 'favorite', 'Correct resultset index' );
     isa_ok( $rs->scroller, 'MetaCPAN::Client::Scroll' );
 }
+
+done_testing;

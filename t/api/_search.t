@@ -1,6 +1,6 @@
 use strict;
 use warnings;
-use Test::More tests => 19;
+use Test::More;
 use Test::Fatal;
 
 use lib '.';
@@ -73,3 +73,5 @@ is(
     'yoyo',
     'Correct _search call',
 );
+
+done_testing;

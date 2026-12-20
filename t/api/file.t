@@ -1,6 +1,6 @@
 use strict;
 use warnings;
-use Test::More tests => 11;
+use Test::More;
 use Test::Fatal;
 
 use lib '.';
@@ -21,3 +21,4 @@ is( $file->version, '2.0001', 'Correct version' );
 
 like( $file->source, qr/^\s*package Moose\;/, 'Correct source' );
 
+done_testing;

@@ -1,7 +1,7 @@
 use strict;
 use warnings;
 
-use Test::More tests => 6;
+use Test::More;
 use Ref::Util qw< is_hashref >;
 use HTTP::Tiny;
 use MetaCPAN::Client::Scroll;
@@ -34,4 +34,4 @@ my $got = 1;  # we call ->next once above
 while ( my $n = $scroller->next ) { $got++ }
 is( $got, $scroller->total, 'can read all matching docs' );
 
-1;
+done_testing;
