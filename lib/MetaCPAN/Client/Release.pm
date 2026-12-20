@@ -89,6 +89,8 @@ sub contributors {
 
 __END__
 
+=for stopwords ISO8601 hexdigest md5 numified sha256
+
 =head1 SYNOPSIS
 
 my $release = $mcpan->release('Moose');

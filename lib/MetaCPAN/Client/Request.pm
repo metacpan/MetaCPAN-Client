@@ -276,6 +276,8 @@ sub _build_query_element {
 
 __END__
 
+=for stopwords scroller ssearch
+
 =head1 ATTRIBUTES
 
 =head2 domain

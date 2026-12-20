@@ -52,6 +52,8 @@ sub _request {
 
 __END__
 
+=for stopwords html
+
 =head1 SYNOPSIS
 
   use strict;
@@ -96,7 +98,7 @@ Converted to Markdown.
 
 Formatted as plain text.
 
-Get the plaintext version of the documentation
+Get the plain text version of the documentation
 
   $pod = MetaCPAN::Client->new->pod( "MetaCPAN::Client" );
   print $pod->plain;

@@ -27,6 +27,8 @@ sub Time {
 1;
 __END__
 
+=for stopwords Str InstanceOf
+
 =head1 METHODS
 
 =head2 ArrayRef

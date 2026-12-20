@@ -176,6 +176,8 @@ sub DEMOLISH {
 1;
 __END__
 
+=for stopwords scroller ua
+
 =head1 METHODS
 
 =for Pod::Coverage BUILDARGS DEMOLISH
@@ -188,7 +190,7 @@ get next matched document.
 
 =head2 aggregations
 
-The returned aggregations structure from agg
+The returned aggregations structure from C<agg>
 requests.
 
 =head2 base_url

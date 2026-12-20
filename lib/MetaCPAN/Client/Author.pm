@@ -84,6 +84,8 @@ sub metacpan_url { "https://metacpan.org/author/" . $_[0]->pauseid }
 
 __END__
 
+=for stopwords BackPAN CPANTS ISO8601 backpan cpants dir gravatar gravatar.com pauseid perlmongers
+
 =head1 SYNOPSIS
 
     my $author = $mcpan->author('MICKEY');
@@ -222,7 +224,7 @@ author's profile.
 
 =head2 blog
 
-This is an arrayref containing zer or more hashrefs. Each hashref contains two
+This is an arrayref containing zero or more hashrefs. Each hashref contains two
 keys, C<url> and C<feed>. For example:
 
     {
@@ -239,7 +241,7 @@ keys are:
 
 =item * cpan
 
-The total number of distribution uplaods the author currently has on CPAN.
+The total number of distribution uploads the author currently has on CPAN.
 
 =item * latest
 

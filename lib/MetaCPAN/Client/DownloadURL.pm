@@ -33,6 +33,8 @@ sub _known_fields { return \%known_fields }
 
 __END__
 
+=for stopwords hexdigest md5 sha256
+
 =head1 SYNOPSIS
 
     my $download_url = $mcpan->download_url('Moose');

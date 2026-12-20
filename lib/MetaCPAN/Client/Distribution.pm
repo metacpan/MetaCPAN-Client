@@ -75,7 +75,7 @@ keys containing counts such as C<active>, C<closed>, etc.
 
 A hashref containing L<"CPAN
 River"|http://neilb.org/2015/04/20/river-of-cpan.html> information about the
-distro. The hashref contains the following keys:
+distribution. The hashref contains the following keys:
 
 =over 4
 

@@ -110,6 +110,8 @@ sub _build_class {
 
 __END__
 
+=for stopwords scroller
+
 =head1 DESCRIPTION
 
 Object representing a result from Elastic Search. This is used for the complex

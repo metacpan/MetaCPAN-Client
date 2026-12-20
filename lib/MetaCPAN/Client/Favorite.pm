@@ -33,6 +33,8 @@ sub _known_fields { return \%known_fields }
 
 __END__
 
+=for stopwords ISO8601 favorited
+
 =head1 SYNOPSIS
 
     # Query favorites for a given distribution:

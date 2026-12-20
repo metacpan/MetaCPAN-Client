@@ -466,6 +466,8 @@ sub _empty_result_set {
 
 __END__
 
+=for stopwords DWIMish autocomplete csv cve html param params scroller ua
+
 =head1 SYNOPSIS
 
     # simple usage
@@ -720,13 +722,13 @@ will support the following keys:
 
 =head3 fields
 
-See SEARCH PARAMS.
+See L</SEARCH PARAMETERS>.
 
    my $all_releases_resultset = $mcpan->all('releases', { fields => [...] })
 
 =head3 _source
 
-See SEARCH PARAMS.
+See L</SEARCH PARAMETERS>.
 
    my $all_releases_resultset = $mcpan->all('releases', { _source => [...] })
 
@@ -740,7 +742,7 @@ of elements returned by the query.
     # Search for CVEs by CVE ID
     my $cve_resultset = $mcpan->all('cve', { es_filter => { 'match_phrase' => { 'cves' => 'CVE-2026-5083' } } });
 
-=head1 SEARCH PARAMS
+=head1 SEARCH PARAMETERS
 
 Most searches take params as an optional hash-ref argument.
 these params will be passed to the search action.
@@ -777,7 +779,7 @@ we can't to begin with (like non-leaf fields that hold a structure)
 Note: please use with caution.
 
 This parameter will set the maximum lifetime of the Elasticsearch scroller on
-the server (default = '5m').  Normally you do not need to set this value (as
+the server (default = C<'5m'>).  Normally you do not need to set this value (as
 tweaking this value can affect resources on the server).  In case you do, you
 probably need to check the efficiency of your code/queries.  (Feel free to
 reach out to us for assistance).

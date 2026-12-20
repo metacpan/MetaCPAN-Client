@@ -49,6 +49,8 @@ sub _build_ua {
 1;
 __END__
 
+=for stopwords ua
+
 =head1 ATTRIBUTES
 
 =head2 ua

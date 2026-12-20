@@ -56,6 +56,8 @@ sub _known_fields { return \%known_fields }
 
 __END__
 
+=for stopwords ccode dnsrr inceptdate reitredate src tz
+
 =head1 SYNOPSIS
 
     my $mirror = $mcpan->mirror('eutelia.it');

@@ -33,6 +33,8 @@ sub _known_fields { return \%known_fields }
 
 __END__
 
+=for stopwords CVEs cves
+
 =head1 SYNOPSIS
 
     # Get a specific CVE by CPANSA ID

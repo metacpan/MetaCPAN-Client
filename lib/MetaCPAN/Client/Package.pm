@@ -33,13 +33,15 @@ sub _known_fields { return \%known_fields }
 
 __END__
 
+=for stopwords pauseid 02packages 02packages.details
+
 =head1 SYNOPSIS
 
     my $package = $mcpan->package('MooseX::Types');
 
 =head1 DESCRIPTION
 
-A MetaCPAN package (02packages.details) entity object.
+A MetaCPAN package (F<02packages.details>) entity object.
 
 =head1 ATTRIBUTES
 

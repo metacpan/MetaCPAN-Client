@@ -101,6 +101,8 @@ sub metacpan_url {
 
 __END__
 
+=for stopwords ISO8601 html numified sloc
+
 =head1 DESCRIPTION
 
 A MetaCPAN file entity object.
