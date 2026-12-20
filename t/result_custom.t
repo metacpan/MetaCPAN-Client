@@ -6,6 +6,9 @@ use Test::Fatal qw( exception );
 use MetaCPAN::Client;
 use MetaCPAN::Client::ResultSet;
 
+use lib 't/lib';
+use MCTest;
+
 {
 
     package Test::Result;
@@ -21,7 +24,7 @@ use MetaCPAN::Client::ResultSet;
     sub _known_fields { +{} }
 }
 
-my $client = MetaCPAN::Client->new();
+my $client = mcpan();
 my $scroll = $client->ssearch( 'author', { pauseid => 'KENTNL' } );
 
 my $rs = MetaCPAN::Client::ResultSet->new(

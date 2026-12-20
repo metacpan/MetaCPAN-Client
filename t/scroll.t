@@ -8,7 +8,10 @@ use MetaCPAN::Client;
 use MetaCPAN::Client::Scroll;
 use MetaCPAN::Client::Release;
 
-my $client = MetaCPAN::Client->new;
+use lib 't/lib';
+use MCTest;
+
+my $client = mcpan();
 
 my $scroller = MetaCPAN::Client::Scroll->new(
    ua       => $client->ua,
