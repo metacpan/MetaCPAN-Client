@@ -49,11 +49,12 @@ has debug => (
     default => 0,
 );
 
-sub BUILDARGS {
-    my ( $self, %args ) = @_;
-    $args{domain} and $args{base_url} = $args{domain};
-    return \%args;
-}
+around BUILDARGS => sub {
+    my ( $orig, $class, @args ) = @_;
+    my $args = $class->$orig(@args);
+    $args->{domain} and $args->{base_url} = $args->{domain};
+    return $args;
+};
 
 sub _build_clientinfo {
     my $self = shift;

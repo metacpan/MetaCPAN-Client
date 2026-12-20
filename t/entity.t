@@ -8,10 +8,12 @@ use Test::Fatal;
     package MetaCPAN::Client::FakeEntityEmpty;
     use Moo;
     with 'MetaCPAN::Client::Role::Entity';
-    sub BUILDARGS {
-        my ( $class, %args ) = @_;
-        return \%args;
-    }
+
+    around BUILDARGS => sub {
+        my $orig = shift;
+        my $class = shift;
+        return $class->Moo::Object::BUILDARGS(@_);
+    };
 }
 
 {

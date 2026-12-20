@@ -34,18 +34,19 @@ my @supported_searches = qw<
     author distribution favorite module release mirror file permission package cover cve
 >;
 
-sub BUILDARGS {
-    my ( $class, %args ) = @_;
+around BUILDARGS => sub {
+    my ( $orig, $class, @args ) = @_;
+    my $args = $class->$orig(@args);
 
-    $args{'request'} ||= MetaCPAN::Client::Request->new(
-        ( ua     => $args{ua}     )x!! $args{ua},
-        ( ua_args => $args{ua_args} )x!! $args{ua_args},
-        ( domain => $args{domain} )x!! $args{domain},
-        ( debug  => $args{debug}  )x!! $args{debug},
+    $args->{'request'} ||= MetaCPAN::Client::Request->new(
+        ( ua     => $args->{ua}     )x!! $args->{ua},
+        ( ua_args => $args->{ua_args} )x!! $args->{ua_args},
+        ( domain => $args->{domain} )x!! $args->{domain},
+        ( debug  => $args->{debug}  )x!! $args->{debug},
     );
 
-    return \%args;
-}
+    return $args;
+};
 
 sub author {
     my $self   = shift;

@@ -38,15 +38,16 @@ my %known_fields = (
     >],
 );
 
-sub BUILDARGS {
-    my ( $class, %args ) = @_;
+around BUILDARGS => sub {
+    my ( $orig, $class, @args ) = @_;
+    my $args = $class->$orig(@args);
 
-    my $email = $args{'email'} || [];
-    $args{'email'} = [ $email ]
+    my $email = $args->{'email'} || [];
+    $args->{'email'} = [ $email ]
         unless is_arrayref($email);
 
-    return \%args;
-}
+    return $args;
+};
 
 my @known_fields =
     map { @{ $known_fields{$_} } } qw< scalar arrayref hashref >;

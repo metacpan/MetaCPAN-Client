@@ -70,23 +70,24 @@ sub _build_client {
     return MetaCPAN::Client->new;
 }
 
-sub BUILDARGS {
-    my ( $class, %args ) = @_;
+around BUILDARGS => sub {
+    my ( $orig, $class, @args ) = @_;
+    my $args = $class->$orig(@args);
 
-    exists $args{scroller} or exists $args{items}
+    exists $args->{scroller} or exists $args->{items}
         or croak 'ResultSet must get either scroller or items';
 
-    exists $args{scroller} and exists $args{items}
+    exists $args->{scroller} and exists $args->{items}
         and croak 'ResultSet must get either scroller or items, not both';
 
-    exists $args{index} or exists $args{class}
+    exists $args->{index} or exists $args->{class}
         or croak 'Must pass either index or target class to ResultSet';
 
-    exists $args{index} and exists $args{class}
+    exists $args->{index} and exists $args->{class}
         and croak 'Must pass either index or target class to ResultSet, not both';
 
-    return \%args;
-}
+    return $args;
+};
 
 sub BUILD {
     my ( $self ) = @_;
