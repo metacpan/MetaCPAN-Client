@@ -1,7 +1,11 @@
+package MCTest;
 use strict;
 use warnings;
 use MetaCPAN::Client;
 use Test::More;
+use Exporter qw(import);
+
+our @EXPORT = qw(mcpan);
 
 my $version = $MetaCPAN::Client::VERSION || 'xx';
 

@@ -3,8 +3,8 @@ use warnings;
 use Test::More;
 use Test::Fatal;
 
-use lib '.';
-use t::lib::Functions;
+use lib 't/lib';
+use MCTest;
 
 my $mc = mcpan();
 can_ok( $mc, 'file' );

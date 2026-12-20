@@ -3,8 +3,8 @@ use warnings;
 use Test::More;
 use Ref::Util qw< is_arrayref is_ref >;
 
-use lib '.';
-use t::lib::Functions;
+use lib 't/lib';
+use MCTest;
 
 my $mc = mcpan();
 can_ok( $mc, 'permission' );

@@ -3,8 +3,8 @@ use warnings;
 use Test::More;
 use Ref::Util qw< is_hashref is_ref >;
 
-use lib '.';
-use t::lib::Functions;
+use lib 't/lib';
+use MCTest;
 
 my $mc = mcpan();
 can_ok( $mc, 'cover' );

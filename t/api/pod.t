@@ -2,8 +2,8 @@ use strict;
 use warnings;
 use Test::More;
 
-use lib '.';
-use t::lib::Functions;
+use lib 't/lib';
+use MCTest;
 
 my $mc = mcpan();
 can_ok( $mc, 'pod' );

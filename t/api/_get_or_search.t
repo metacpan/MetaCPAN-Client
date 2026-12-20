@@ -3,8 +3,8 @@ use warnings;
 use Test::More;
 use Test::Fatal;
 
-use lib '.';
-use t::lib::Functions;
+use lib 't/lib';
+use MCTest;
 
 {
     no warnings qw<redefine once>;
