@@ -5,7 +5,7 @@ use Test::More;
 use MetaCPAN::Client;
 use MetaCPAN::Client::Request;
 
-my $req = MetaCPAN::Client::Request->new( domain => 'https://mydomain' );
+my $req = MetaCPAN::Client::Request->new( base_url => 'https://mydomain' );
 isa_ok( $req, 'MetaCPAN::Client::Request' );
 can_ok(
     $req,
@@ -26,7 +26,13 @@ is_deeply(
     'Correct UA args',
 );
 
-my $client = MetaCPAN::Client->new( domain => 'foo' );
-is ( $client->request->domain, 'foo', 'domain set in request' );
+my $client = MetaCPAN::Client->new( base_url => 'foo' );
+is ( $client->request->base_url, 'foo', 'base_url set in request' );
+
+{
+    no warnings 'deprecated';
+    my $client = MetaCPAN::Client->new( domain => 'foo' );
+    is ( $client->request->domain, 'foo', 'domain set in request' );
+}
 
 done_testing;

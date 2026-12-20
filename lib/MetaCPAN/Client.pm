@@ -25,6 +25,11 @@ use MetaCPAN::Client::ResultSet;
 use MetaCPAN::Client::Cover;
 use MetaCPAN::Client::Cve;
 
+our @CARP_NOT = qw(
+    MetaCPAN::Client::Request
+    MetaCPAN::Client::ResultSet
+);
+
 has request => (
     is      => 'ro',
     handles => [qw<ua fetch post ssearch>],
@@ -42,6 +47,7 @@ around BUILDARGS => sub {
         ( ua     => $args->{ua}     )x!! $args->{ua},
         ( ua_args => $args->{ua_args} )x!! $args->{ua_args},
         ( domain => $args->{domain} )x!! $args->{domain},
+        ( base_url => $args->{base_url} )x!! $args->{base_url},
         ( debug  => $args->{debug}  )x!! $args->{debug},
     );
 
@@ -523,9 +529,9 @@ instead of the default, which is L<HTTP::Tiny>.
 Then it can be used to fetch the user agent object used by
 L<MetaCPAN::Client::Request>.
 
-=head2 domain
+=head2 base_url
 
-If given, will be used to alter the API domain.
+If given, will be used to set the API base URL.
 
 =head2 debug
 
