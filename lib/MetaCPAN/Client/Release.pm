@@ -3,6 +3,8 @@ use warnings;
 package MetaCPAN::Client::Release;
 # ABSTRACT: A Release data object
 
+our $VERSION = '2.045000';
+
 use Moo;
 use Ref::Util qw< is_hashref >;
 use JSON::MaybeXS qw< decode_json >;

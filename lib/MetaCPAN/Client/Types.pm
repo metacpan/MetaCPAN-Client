@@ -3,6 +3,8 @@ use warnings;
 package MetaCPAN::Client::Types;
 # ABSTRACT: type checking helper class
 
+our $VERSION = '2.045000';
+
 use Type::Library -base;
 use Type::Utils -all;
 use Types::Standard ();

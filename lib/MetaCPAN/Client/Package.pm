@@ -3,6 +3,8 @@ use warnings;
 package MetaCPAN::Client::Package;
 # ABSTRACT: A package data object (02packages.details entry)
 
+our $VERSION = '2.045000';
+
 use Moo;
 
 with 'MetaCPAN::Client::Role::Entity';

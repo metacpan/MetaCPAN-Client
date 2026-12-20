@@ -3,6 +3,8 @@ use warnings;
 package MetaCPAN::Client::Scroll;
 # ABSTRACT: A MetaCPAN::Client scroller
 
+our $VERSION = '2.045000';
+
 use Moo;
 use Carp;
 use Ref::Util qw< is_hashref >;

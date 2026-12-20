@@ -3,6 +3,8 @@ use warnings;
 package MetaCPAN::Client;
 # ABSTRACT: A comprehensive, DWIM-featured client to the MetaCPAN API
 
+our $VERSION = '2.045000';
+
 use Moo;
 use Carp;
 use JSON::MaybeXS qw< JSON >;

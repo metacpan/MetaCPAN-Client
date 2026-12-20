@@ -3,6 +3,8 @@ use warnings;
 package MetaCPAN::Client::Mirror;
 # ABSTRACT: A Mirror data object
 
+our $VERSION = '2.045000';
+
 use Moo;
 use Carp;
 

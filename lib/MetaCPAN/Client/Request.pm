@@ -3,6 +3,8 @@ use warnings;
 package MetaCPAN::Client::Request;
 # ABSTRACT: Object used for making requests to MetaCPAN
 
+our $VERSION = '2.045000';
+
 use Moo;
 use Carp;
 use JSON::MaybeXS qw<decode_json encode_json is_bool>;

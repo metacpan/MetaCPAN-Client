@@ -3,6 +3,8 @@ use warnings;
 package MetaCPAN::Client::Pod;
 # ABSTRACT: A Pod object
 
+our $VERSION = '2.045000';
+
 use Moo;
 use Carp;
 
