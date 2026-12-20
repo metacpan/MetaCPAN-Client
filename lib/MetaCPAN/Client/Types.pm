@@ -15,6 +15,7 @@ for my $type (
   Types::Standard::HashRef,
   Types::Standard::Bool,
   Types::Standard::InstanceOf,
+  Types::Standard::HasMethods,
 ) {
   __PACKAGE__->meta->add_type($type);
 }
