@@ -6,7 +6,7 @@ package MetaCPAN::Client::ResultSet;
 use Moo;
 use Carp;
 
-use MetaCPAN::Client::Types qw< ArrayRef >;
+use MetaCPAN::Client::Types qw< ArrayRef InstanceOf >;
 
 has index => (
     is       => 'ro',
@@ -21,11 +21,7 @@ has index => (
 # in case we're returning from a scrolled search
 has scroller => (
     is        => 'ro',
-    isa       => sub {
-        use Safe::Isa;
-        $_[0]->$_isa('MetaCPAN::Client::Scroll')
-            or croak 'scroller must be an MetaCPAN::Client::Scroll object';
-    },
+    isa       => InstanceOf['MetaCPAN::Client::Scroll'],
     predicate => 'has_scroller',
 );
 
