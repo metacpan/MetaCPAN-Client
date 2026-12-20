@@ -97,11 +97,9 @@ Required.
 
 =head1 METHODS
 
+=for Pod::Coverage BUILDARGS
+
 =head2 new_from_request
 
 Create a new entity object using a request hash. The hash represents the
 information returned from a MetaCPAN request. This also sets the data attribute.
-
-=head2 BUILDARGS
-
-Perform type checks & conversion for the incoming data.

@@ -303,7 +303,7 @@ debug-mode for more detailed error messages.
 
 =head1 METHODS
 
-=head2 BUILDARGS
+=for Pod::Coverage BUILDARGS
 
 =head2 fetch
 

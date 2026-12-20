@@ -523,6 +523,8 @@ If given, errors will include some low-level detailed message.
 
 =head1 METHODS
 
+=for Pod::Coverage BUILDARGS
+
 =head2 author
 
     my $author = $mcpan->author('XSAWYERX');
@@ -737,10 +739,6 @@ of elements returned by the query.
 
     # Search for CVEs by CVE ID
     my $cve_resultset = $mcpan->all('cve', { es_filter => { 'match_phrase' => { 'cves' => 'CVE-2026-5083' } } });
-
-=head2 BUILDARGS
-
-Internal construction wrapper. Do not use.
 
 =head1 SEARCH PARAMS
 

@@ -178,13 +178,11 @@ __END__
 
 =head1 METHODS
 
+=for Pod::Coverage BUILDARGS DEMOLISH
+
 =head2 next
 
 get next matched document.
-
-=head2 BUILDARGS
-
-=head2 DEMOLISH
 
 =head1 ATTRIBUTES
 

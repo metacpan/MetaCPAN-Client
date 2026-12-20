@@ -152,6 +152,8 @@ The aggregations available in the Elastic Search response.
 
 =head1 METHODS
 
+=for Pod::Coverage BUILDARGS BUILD
+
 =head2 next
 
 Iterator call to fetch the next result set object.
@@ -163,11 +165,3 @@ Iterator call to fetch the total amount of objects available in result set.
 =head2 has_scroller
 
 Predicate for ES scroller presence.
-
-=head2 BUILDARGS
-
-Double checks construction of objects. You should never run this yourself.
-
-=head2 BUILD
-
-Validates the object. You should never run this yourself.

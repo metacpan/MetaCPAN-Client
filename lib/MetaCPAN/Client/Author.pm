@@ -258,9 +258,7 @@ by author.
 
 =head1 METHODS
 
-=head2 BUILDARGS
-
-Ensures format of the input.
+=for Pod::Coverage BUILDARGS
 
 =head2 releases
 
