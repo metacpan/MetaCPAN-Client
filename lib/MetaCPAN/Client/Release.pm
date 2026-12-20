@@ -7,8 +7,7 @@ use Moo;
 use Ref::Util qw< is_hashref >;
 use JSON::MaybeXS qw< decode_json >;
 
-with 'MetaCPAN::Client::Role::Entity',
-     'MetaCPAN::Client::Role::HasUA';
+with 'MetaCPAN::Client::Role::Entity';
 
 my %known_fields = (
     scalar => [qw<
@@ -72,11 +71,8 @@ around new_from_request => sub {
 
 sub changes {
     my $self = shift;
-    my $url  = sprintf "https://fastapi.metacpan.org/changes/%s/%s", $self->author, $self->name;
-    my $res = $self->ua->get($url);
-    return unless is_hashref($res);
-    my $content = decode_json $res->{'content'};
-    return $content->{'content'};
+    my $data = $self->client->fetch(sprintf 'changes/%s/%s', $self->author, $self->name);
+    return $data->{content};
 }
 
 sub metacpan_url {
@@ -86,11 +82,8 @@ sub metacpan_url {
 
 sub contributors {
     my $self = shift;
-    my $url = sprintf( "https://fastapi.metacpan.org/release/contributors/%s/%s", $self->author, $self->name );
-    my $res = $self->ua->get($url);
-    return unless is_hashref($res);
-    my $content = decode_json $res->{'content'};
-    return $content->{'contributors'};
+    my $data = $self->client->fetch(sprintf 'release/contributors/%s/%s', $self->author, $self->name);
+    return $data->{contributors};
 }
 
 1;
