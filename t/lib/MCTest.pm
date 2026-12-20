@@ -6,7 +6,7 @@ use Exporter qw(import);
 
 our @EXPORT = qw(mcpan);
 
-my $version = $MetaCPAN::Client::VERSION || 'xx';
+my $version = $MetaCPAN::Client::VERSION;
 
 sub mcpan {
     my $mc = MetaCPAN::Client->new(

@@ -19,8 +19,10 @@ has ua => (
 has ua_args => (
     is      => 'ro',
     default => sub {
-        [ agent => 'MetaCPAN::Client/'.($MetaCPAN::Client::VERSION||'xx'),
-          verify_SSL => 1 ]
+        [
+            agent => "MetaCPAN::Client/$VERSION",
+            verify_SSL => 1,
+        ];
     },
 );
 

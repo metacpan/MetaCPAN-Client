@@ -20,7 +20,7 @@ use Test::Fatal qw( exception );
 
     sub mechua {
         require WWW::Mechanize::Cached;
-        my $version = $MetaCPAN::Client::VERSION || 'xx';
+        my $version = $MetaCPAN::Client::VERSION;
         return WWW::Mechanize::Cached->new(
             agent => "MetaCPAN::Client-testing/$version",
         );

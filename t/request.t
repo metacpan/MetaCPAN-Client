@@ -18,11 +18,13 @@ is( $req->domain, 'https://mydomain', 'Correct domain' );
 is( $req->base_url, 'https://mydomain', 'Correct base_url' );
 isa_ok( $req->ua, 'HTTP::Tiny' );
 
-my $ver = $MetaCPAN::Client::VERSION || 'xx';
+my $ver = $MetaCPAN::Client::VERSION;
 is_deeply(
     $req->ua_args,
-    [ agent => "MetaCPAN::Client/$ver",
-      verify_SSL => 1 ],
+    [
+        agent => "MetaCPAN::Client/$ver",
+        verify_SSL => 1,
+    ],
     'Correct UA args',
 );
 
