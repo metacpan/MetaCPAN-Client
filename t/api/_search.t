@@ -28,6 +28,8 @@ use t::lib::Functions;
     *MetaCPAN::Client::ResultSet::new = sub {
         my ( $self, %args ) = @_;
         ::isa_ok( $self, 'MetaCPAN::Client::ResultSet' );
+        my $client = delete $args{client};
+        ::isa_ok($client, 'MetaCPAN::Client');
         ::is_deeply(
             \%args,
             {

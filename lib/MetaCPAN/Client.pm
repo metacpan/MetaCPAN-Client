@@ -368,6 +368,7 @@ sub _search {
     return MetaCPAN::Client::ResultSet->new(
         scroller => $scroller,
         index    => $index,
+        client   => $self,
     );
 }
 
@@ -411,12 +412,13 @@ sub _reverse_deps {
 
     } or do {
         warn $@;
-        return _empty_result_set('release'),
+        return $self->_empty_result_set('release'),
     };
 
     return MetaCPAN::Client::ResultSet->new(
         items => $res->{'data'},
         index => 'release',
+        client => $self,
     );
 }
 
@@ -440,12 +442,13 @@ sub _recent {
 
     } or do {
         warn $@;
-        return _empty_result_set('release');
+        return $self->_empty_result_set('release');
     };
 
     return MetaCPAN::Client::ResultSet->new(
         items => $res->{'hits'}{'hits'},
         index => 'release',
+        client => $self,
     );
 }
 
@@ -454,11 +457,13 @@ sub _filter_today {
 }
 
 sub _empty_result_set {
+    my $self = shift;
     my $index = shift;
 
     return MetaCPAN::Client::ResultSet->new(
         items => [],
         index => $index,
+        client => $self,
     );
 }
 

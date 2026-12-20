@@ -4,12 +4,15 @@ use warnings;
 use Test::More;
 use Ref::Util qw< is_hashref >;
 use HTTP::Tiny;
+use MetaCPAN::Client;
 use MetaCPAN::Client::Scroll;
 use MetaCPAN::Client::Release;
 
+my $client = MetaCPAN::Client->new;
+
 my $scroller = MetaCPAN::Client::Scroll->new(
-   ua       => HTTP::Tiny->new,
-   base_url => 'https://fastapi.metacpan.org/v1/',
+   ua       => $client->ua,
+   base_url => $client->request->base_url,
    index    => 'release',
    body     => { query => { term => { distribution => 'MetaCPAN-Client' } } },
    size     => 50,
@@ -26,7 +29,7 @@ can_ok(
 my $next = $scroller->next;
 ok( is_hashref($next), 'next doc returns a hashref' );
 
-my $rel = MetaCPAN::Client::Release->new_from_request( $next->{'_source'} );
+my $rel = MetaCPAN::Client::Release->new_from_request( $next->{'_source'}, $client );
 isa_ok( $rel, 'MetaCPAN::Client::Release' );
 is( $rel->distribution, 'MetaCPAN-Client', 'release object can be created from next doc' );
 

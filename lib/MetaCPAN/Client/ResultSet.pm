@@ -58,6 +58,18 @@ has 'class' => (
     builder => '_build_class',
 );
 
+has client => (
+    is      => 'ro',
+    lazy    => 1,
+    builder => '_build_client',
+);
+
+sub _build_client {
+    # this should never happen
+    require MetaCPAN::Client;
+    return MetaCPAN::Client->new;
+}
+
 sub BUILDARGS {
     my ( $class, %args ) = @_;
 
@@ -88,7 +100,7 @@ sub next {
 
     defined $result or return;
 
-    return $self->class->new_from_request( $result->{'_source'} || $result->{'fields'} || $result );
+    return $self->class->new_from_request( $result->{'_source'} || $result->{'fields'} || $result, $self->client );
 }
 
 sub aggregations {

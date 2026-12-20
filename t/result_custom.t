@@ -27,6 +27,7 @@ my $scroll = $client->ssearch( 'author', { pauseid => 'KENTNL' } );
 my $rs = MetaCPAN::Client::ResultSet->new(
     class    => 'Test::Result',
     scroller => $scroll,
+    client   => $client,
 );
 
 isa_ok( $rs, 'MetaCPAN::Client::ResultSet' );
