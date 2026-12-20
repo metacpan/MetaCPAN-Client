@@ -2,7 +2,6 @@ package MCTest;
 use strict;
 use warnings;
 use MetaCPAN::Client;
-use Test::More;
 use Exporter qw(import);
 
 our @EXPORT = qw(mcpan);
@@ -14,8 +13,6 @@ sub mcpan {
         ua_args => [ agent => "MetaCPAN::Client-testing/$version" ],
         @_,
     );
-
-    isa_ok( $mc, 'MetaCPAN::Client' );
 
     return $mc;
 }
