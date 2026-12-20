@@ -1,6 +1,14 @@
 Revision history for MetaCPAN-Client (previously MetaCPAN-API)
 
 {{ $NEXT }}
+  * Change base_url to https://api.metacpan.org/v1
+  * Deprecate domain option as it is used as an alias for base_url, but with a
+    worse name.
+  * allow $client->release('AUTHOR/Release-v1') to work
+  * fix changes and contributors methods to use configured UA and base_url
+  * fix tests to always use correct user agent
+  * various internal cleanups
+  * packaging cleanups
 
 2.044000    2026-06-22
   * ResultSet: items return an arrayref - fixes GH#151 (Mickey, GH#152)
