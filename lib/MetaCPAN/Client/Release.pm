@@ -62,6 +62,14 @@ foreach my $field (@known_fields) {
 
 sub _known_fields { return \%known_fields }
 
+around new_from_request => sub {
+    my ($orig, $self, $request, @args) = @_;
+    if (is_hashref($request) && is_hashref($request->{release})) {
+      $request = $request->{release};
+    }
+    return $self->$orig($request, @args);
+};
+
 sub changes {
     my $self = shift;
     my $url  = sprintf "https://fastapi.metacpan.org/changes/%s/%s", $self->author, $self->name;
