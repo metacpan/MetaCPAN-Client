@@ -3,7 +3,7 @@ use warnings;
 package MetaCPAN::Client::File;
 # ABSTRACT: A File data object
 
-our $VERSION = '2.045000';
+our $VERSION = '2.045001';
 
 use Moo;
 use Carp;

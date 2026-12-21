@@ -1,6 +1,8 @@
 Revision history for MetaCPAN-Client (previously MetaCPAN-API)
 
 {{ $NEXT }}
+
+2.045000    2026-12-21
   * Change base_url to https://api.metacpan.org/v1
   * Deprecate domain option as it is used as an alias for base_url, but with a
     worse name.

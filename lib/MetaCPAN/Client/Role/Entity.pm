@@ -3,7 +3,7 @@ use warnings;
 package MetaCPAN::Client::Role::Entity;
 # ABSTRACT: A role for MetaCPAN entities
 
-our $VERSION = '2.045000';
+our $VERSION = '2.045001';
 
 use Moo::Role;
 

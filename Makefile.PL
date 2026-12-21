@@ -43,7 +43,7 @@ my %WriteMakefileArgs = (
     "base" => 0,
     "blib" => "1.01"
   },
-  "VERSION" => "2.045000",
+  "VERSION" => "2.045001",
   "test" => {
     "TESTS" => "t/*.t t/api/*.t"
   }
