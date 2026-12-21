@@ -43,7 +43,7 @@ around new_from_request => sub {
 
 __END__
 
-=for stopwords CVEs cves
+=for stopwords CPANSA CVEs cves
 
 =head1 SYNOPSIS
 
@@ -61,7 +61,7 @@ __END__
     # Search for CVEs by severity
     my $cve_resultset = $mcpan->cve({ severity => 'high' });
 
-    # Search for CVEs by CVE ID - requires all() with ElasticSearch query
+    # Search for CVEs by CVE ID - requires all() with Elasticsearch query
     my $by_cve_id_resultset = $mcpan->all('cve', { es_filter => { 'match_phrase' => { 'cves' => 'CVE-2026-5083' } } });
     while (my $cve = $by_cve_id_resultset->next) {
         print $cve->cpansa_id, "\n";
@@ -103,10 +103,10 @@ Then iterate through results:
         # process each CVE
     }
 
-=item 3. By CVE ID (requires ElasticSearch query)
+=item 3. By CVE ID (requires Elasticsearch query)
 
 B<Note:> The C<cves> field is not a supported search parameter for the C<cve()> method.
-To search by CVE ID, use C<all()> with an ElasticSearch query:
+To search by CVE ID, use C<all()> with an Elasticsearch query:
 
     my $cve_resultset = $mcpan->all('cve', { es_filter => { 'match_phrase' => { 'cves' => 'CVE-2026-5083' } } });
     while (my $cve = $cve_resultset->next) {

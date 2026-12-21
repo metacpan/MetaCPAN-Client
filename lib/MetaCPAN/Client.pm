@@ -482,7 +482,7 @@ sub _empty_result_set {
 
 __END__
 
-=for stopwords DWIMish autocomplete csv cve html param params scroller ua
+=for stopwords CPANSA DWIMish autocomplete csv cve html param params scroller ua
 
 =head1 SYNOPSIS
 
@@ -576,7 +576,7 @@ a L<MetaCPAN::Client::ResultSet> object populated with
 L<MetaCPAN::Client::Cve> objects on a complex (L<search spec based|/"SEARCH SPEC">) search.
 
 B<Note:> To search by CVE ID (e.g., CVE-2026-5083), use the C<all()> method
-with an ElasticSearch query, since C<cves> is not a supported
+with an Elasticsearch query, since C<cves> is not a supported
 search parameter for the C<cve()> method.
 
 See L<MetaCPAN::Client::Cve> for more details and examples.
