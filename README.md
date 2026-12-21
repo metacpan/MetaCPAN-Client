@@ -104,7 +104,7 @@ a [MetaCPAN::Client::ResultSet](https://metacpan.org/pod/MetaCPAN%3A%3AClient%3A
 [MetaCPAN::Client::Cve](https://metacpan.org/pod/MetaCPAN%3A%3AClient%3A%3ACve) objects on a complex ([search spec based](#search-spec)) search.
 
 **Note:** To search by CVE ID (e.g., CVE-2026-5083), use the `all()` method
-with an ElasticSearch query, since `cves` is not a supported
+with an Elasticsearch query, since `cves` is not a supported
 search parameter for the `cve()` method.
 
 See [MetaCPAN::Client::Cve](https://metacpan.org/pod/MetaCPAN%3A%3AClient%3A%3ACve) for more details and examples.
