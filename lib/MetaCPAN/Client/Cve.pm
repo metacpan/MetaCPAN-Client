@@ -3,7 +3,7 @@ use warnings;
 package MetaCPAN::Client::Cve;
 # ABSTRACT: A CVE data object
 
-our $VERSION = '2.045000';
+our $VERSION = '2.045001';
 
 use Moo;
 

@@ -3,7 +3,7 @@ use warnings;
 package MetaCPAN::Client::Role::HasUA;
 # ABSTRACT: Role for supporting user-agent attribute
 
-our $VERSION = '2.045000';
+our $VERSION = '2.045001';
 
 use Moo::Role;
 use HTTP::Tiny;

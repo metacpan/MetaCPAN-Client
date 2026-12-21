@@ -3,7 +3,7 @@ use warnings;
 package MetaCPAN::Client::Request;
 # ABSTRACT: Object used for making requests to MetaCPAN
 
-our $VERSION = '2.045000';
+our $VERSION = '2.045001';
 
 use Moo;
 use Carp;

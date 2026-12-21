@@ -3,7 +3,7 @@ use warnings;
 package MetaCPAN::Client::Author;
 # ABSTRACT: An Author data object
 
-our $VERSION = '2.045000';
+our $VERSION = '2.045001';
 
 use Moo;
 use Ref::Util qw< is_arrayref >;

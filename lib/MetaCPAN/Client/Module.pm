@@ -3,7 +3,7 @@ use warnings;
 package MetaCPAN::Client::Module;
 # ABSTRACT: A Module data object
 
-our $VERSION = '2.045000';
+our $VERSION = '2.045001';
 
 use Moo;
 extends 'MetaCPAN::Client::File';

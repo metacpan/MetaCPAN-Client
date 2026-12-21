@@ -3,7 +3,7 @@ use warnings;
 package MetaCPAN::Client;
 # ABSTRACT: A comprehensive, DWIM-featured client to the MetaCPAN API
 
-our $VERSION = '2.045000';
+our $VERSION = '2.045001';
 
 use Moo;
 use Carp;
